@@ -859,9 +859,14 @@ async function openShareSheet(btn,text){
  btn.disabled=false;lb.textContent='공유하기';
  shareSheet(file,text);
 }
+function shareText(){
+ const now=won(Math.max(0,Math.round(G.tips)));
+ if(ME&&ME.online&&ME.rank&&ME.all)return `🐟 붕어빵 굽다가 광고 레퍼런스 꿀팁까지 들었어요.\n누적 매출 ${won(ME.total)}, 현재 ${ME.all}명 중 ${ME.rank}위!\n스니핏 붕어빵 알바 같이 해요`;
+ return `🐟 붕어빵 굽다가 광고 레퍼런스 꿀팁까지 들었어요.\n이번 판 매출 ${now}!\n스니핏 붕어빵 알바 같이 해요`;
+}
 function shareResult(btn){
  if(btn.disabled)return;
- const url=shareURL(),title='스니핏 붕어빵',text=`스니핏 붕어빵 알바에서 매출 ${won(G.tips)} 올렸어요! 너도 구워 볼래?`;
+ const url=shareURL(),title='스니핏 붕어빵',text=shareText();
  // 휴대폰 기본 공유 창: 클릭 안에서 바로 열어야 해서 미리 만들어 둔 이미지를 써요
  if(navigator.share){
   let data={title,text,url},withFile=false;
