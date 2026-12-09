@@ -595,6 +595,8 @@ function noise(dur,vol,hp){if(!AC||muted)return;try{
  src.connect(fl);fl.connect(g);g.connect(AC.destination);src.start(t,Math.random()*.5);src.stop(t+dur+.05)}catch(e){}}
 const SFX={
  sizzle:()=>noise(.85,.09,2600),
+ beep:()=>tone(880,0,.12,'square',.11),
+ go:()=>{tone(1318.5,0,.12,'square',.12);tone(1760,.1,.28,'square',.12)},
  talk:()=>{tone(660,0,.08,'sine',.24,880);tone(990,.06,.07,'sine',.15)},
  call:()=>{tone(1318.5,0,.32,'triangle',.2);tone(1046.5,.28,.55,'triangle',.2)},
  end:()=>{tone(880,0,.5,'sawtooth',.05,440);[523.25,659.25,783.99].forEach((f,i)=>tone(f,.45+i*.12,.22,'square',.06));tone(1046.5,.81,.7,'triangle',.14)}
@@ -638,7 +640,7 @@ async function countdown(){
  await new Promise(r=>{const t=setTimeout(r,RM?300:2300);intro.onclick=()=>{clearTimeout(t);r()}});
  intro.remove();
  const c=document.createElement('div');c.className='count';app.appendChild(c);
- for(const s of ['3','2','1','시작!']){c.textContent=s;await pause(480)}
+ for(const s of ['3','2','1','시작!']){c.textContent=s;(s==='시작!'?SFX.go:SFX.beep)();await pause(480)}
  c.remove();G.running=true;let last=performance.now();
  const loop=now=>{const dt=Math.min(.1,(now-last)/1000);last=now;tick(dt);if(G&&G.running)raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);
 }
