@@ -47,18 +47,27 @@ button,a{font:inherit;color:inherit}
 .bub{position:absolute;top:66px;z-index:4;max-width:84%;background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:8px 13px 9px;font-size:16px;line-height:1.45;font-weight:600;box-shadow:0 2px 0 rgba(0,0,0,.3);animation:bub .25s ease}
 .bub.l{left:8px}.bub.r{right:8px}
 .bub small{display:block;font-size:12px;font-weight:800;color:var(--red);margin-bottom:1px}
-.bub::before{content:'';position:absolute;top:-9px;width:12px;height:9px;background:var(--ink);clip-path:polygon(50% 0,100% 100%,0 100%)}
-.bub.l::before{left:22px}.bub.r::before{right:22px}
+.bub::before,.bub::after{content:'';position:absolute;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.bub::before{top:-13px;width:20px;height:13px;background:var(--ink)}
+.bub::after{top:-9px;width:17px;height:11.5px;background:#fff}
+/* 꼬리가 말하는 손님 쪽을 가리키게 */
+.bub{min-width:170px}
+.bub.l::before{left:84px}.bub.l::after{left:85.5px}
+.bub.r::before{right:84px}.bub.r::after{right:85.5px}
 @keyframes bub{from{transform:translateY(6px);opacity:0}}
 .ask{display:inline-block;margin-top:6px;background:var(--blue);color:#fff;font-size:13px;font-weight:800;border-radius:14px;padding:5px 12px;text-decoration:none;border:0;cursor:pointer}
 </style>
 <style>
 .rail{flex:none;display:flex;gap:8px;padding:8px 10px 10px;background:#4a3a2e;border-top:3px solid #2a1f18;border-bottom:3px solid #2a1f18;overflow:hidden;min-height:96px;align-items:flex-start}
 .rail .empty{color:#d8c7ad;font-size:13px;align-self:center;margin:auto}
-.tk{flex:none;width:112px;background:#fffdf6;border-radius:2px 2px 0 0;padding:6px 8px 12px;font-size:12px;position:relative;box-shadow:0 3px 0 rgba(0,0,0,.35);clip-path:polygon(0 0,100% 0,100% calc(100% - 6px),92% 100%,84% calc(100% - 6px),76% 100%,68% calc(100% - 6px),60% 100%,52% calc(100% - 6px),44% 100%,36% calc(100% - 6px),28% 100%,20% calc(100% - 6px),12% 100%,4% calc(100% - 6px),0 100%)}
+.tk{flex:0 1 112px;min-width:0;background:#fffdf6;border-radius:2px 2px 0 0;padding:6px 8px 12px;font-size:12px;position:relative;box-shadow:0 3px 0 rgba(0,0,0,.35);clip-path:polygon(0 0,100% 0,100% calc(100% - 6px),92% 100%,84% calc(100% - 6px),76% 100%,68% calc(100% - 6px),60% 100%,52% calc(100% - 6px),44% 100%,36% calc(100% - 6px),28% 100%,20% calc(100% - 6px),12% 100%,4% calc(100% - 6px),0 100%)}
 .tk::before{content:'';position:absolute;top:-2px;left:50%;width:22px;height:8px;margin-left:-11px;background:#c9a27e;border-radius:2px}
 .tk.front{outline:3px solid var(--gold);outline-offset:-1px}
 .tk.wait{opacity:.7}
+.tk.gone{position:fixed;z-index:30;margin:0;pointer-events:none;animation:tkgone .9s ease-in forwards}
+.tk.gone::after{content:'떠남';position:absolute;top:30%;left:50%;transform:translate(-50%,-50%) rotate(-14deg);border:3px solid var(--red);color:var(--red);font-weight:900;font-size:18px;padding:0 8px;border-radius:6px;background:rgba(255,253,246,.85)}
+@keyframes tkgone{0%{transform:none;opacity:1}35%{transform:translateY(-4px) rotate(-3deg);opacity:1}100%{transform:translateY(40px) rotate(8deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.tk.gone{animation:none;opacity:0}}
 .tk .prac{background:var(--blue);color:#fff;border-radius:4px;padding:1px 6px;font-size:11px}
 .tk .no{font-weight:800;font-size:11px;color:var(--muted);display:flex;justify-content:space-between}
 .tk ul{list-style:none;margin:3px 0 4px;padding:0}
@@ -137,6 +146,7 @@ button,a{font:inherit;color:inherit}
 .grill.hold::after{content:'⏸ 손님과 대화 중 · 잠시 멈춤';position:absolute;inset:0;background:rgba(20,18,30,.55);color:#fff7e6;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;border-radius:4px;pointer-events:none}
 .tk .pk{font-size:12px;font-weight:800;color:var(--mint)}
 .bub.sn{background:#fff;border-color:var(--blue)}
+.bub.sn::before{background:var(--blue)}
 .bub.sn small{color:var(--blue)}
 .mold .fd{font-style:normal;position:absolute;top:7px;left:7px;width:22px;height:22px;border-radius:50%;border:2px solid #fff;display:none;align-items:center;justify-content:center;font-size:11px;font-weight:900;box-shadow:0 1px 0 #000}
 .low{flex:none;position:relative;display:flex;flex-direction:column;background:#1f1f25}
@@ -772,7 +782,9 @@ function leave(ok){
    G.paused=true;think('휴, 포장 끝! 잠깐 숨 좀 돌리자.');hint('포장 완료! 잠시 멈춤');
    say(0,P.who[0],'와, 맛있겠다.');renderRail();return}
   t.quiet?say(0,'손님','감사합니다~'):say(0,P.who[0],P.bye[0])}
- else{G.left++;hint(`주문 #${t.no} 손님이 기다리다 떠났어요`);t.quiet?say(0,'손님','다음에 올게요…'):say(0,P.who[0],P.mad[0])}
+ else{G.left++;hint(`주문 #${t.no} 손님이 기다리다 떠났어요`);
+  const fr=document.querySelector('#rl .tk.front');
+  if(fr){const r=fr.getBoundingClientRect(),cl=fr.cloneNode(true);cl.classList.add('gone');cl.classList.remove('front');cl.style.left=r.left+'px';cl.style.top=r.top+'px';cl.style.width=r.width+'px';cl.removeAttribute('id');cl.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));document.body.appendChild(cl);setTimeout(()=>cl.remove(),950)}t.quiet?say(0,'손님','다음에 올게요…'):say(0,P.who[0],P.mad[0])}
  renderRail();exitPair();
 }
 
