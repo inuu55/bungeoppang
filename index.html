@@ -149,7 +149,7 @@ button,a{font:inherit;color:inherit}
 .call{position:absolute;bottom:56px;z-index:6;width:46px;height:46px;border-radius:50%;background:#ffcc4d;border:3px solid var(--ink);color:var(--ink);font-size:28px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #000;animation:callb .5s ease-in-out infinite alternate}
 .call.l{left:22%}.call.r{right:22%}
 @keyframes callb{to{transform:translateY(-8px)}}
-.callbar{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:6;white-space:nowrap;background:var(--red);color:#fff;font-weight:800;font-size:16px;border:2px solid #fff;border-radius:20px;padding:5px 16px;box-shadow:0 3px 0 #000;animation:bub .25s ease}
+.callbar{position:absolute;left:0;right:0;margin:0 auto;width:max-content;z-index:6;white-space:nowrap;background:var(--red);color:#fff;font-weight:800;font-size:13px;line-height:1.3;border:2px solid #fff;border-radius:14px;padding:2px 12px;box-shadow:0 2px 0 #000;animation:bub .25s ease}
 .grill{position:relative}
 .grill.hold::after{content:'⏸ 손님과 대화 중 · 잠시 멈춤';position:absolute;inset:0;background:rgba(20,18,30,.55);color:#fff7e6;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;border-radius:4px;pointer-events:none}
 .tk .pk{font-size:12px;font-weight:800;color:var(--mint)}
@@ -629,7 +629,7 @@ function title(){
 
 function start(){
  G={t:SHIFT,tips:0,served:0,golden:0,total:0,burnt:0,left:0,fl:'red',molds:Array.from({length:3},()=>({st:'empty',p:0,a:0,f:'red',key:''})),
-  q:[],tray:[],spawn:0,deck:shuffle(PAIRS.map((_,i)=>i)),heard:[],line:0,lineT:0,running:false,no:0,paused:false,qn:0,qok:0,askNos:[3,Math.random()<.5?4:5],shown:0,ling:null,waste:0,loss:0};
+  q:[],tray:[],spawn:0,deck:shuffle(PAIRS.map((_,i)=>i)),heard:[],line:0,lineT:0,running:false,no:0,paused:false,qn:0,qok:0,asked:0,lastAskNo:0,shown:0,ling:null,waste:0,loss:0};
  app.innerHTML=`<div class="hud"><span>⏱ <span id="tm">${SHIFT}</span></span><div class="tbar"><i id="tb" style="width:100%"></i></div><span>매출 <b id="tp">₩0</b></span><button class="snd" id="snd" aria-label="${muted?'소리 켜기':'소리 끄기'}" aria-pressed="${muted}">${muted?SPK_OFF:SPK_ON}</button></div>
  <div class="stall"><div class="snow"></div><div class="glow"></div><div class="cust" id="cu"></div><div class="awn"></div><div id="bb"></div></div>
  <div class="rail" id="rl"></div>
@@ -658,9 +658,9 @@ async function countdown(){
 
 function addPair(){
  if(!G.deck.length)G.deck=shuffle(PAIRS.map((_,i)=>i));
- // 질문 손님: 2번째(첫 대화) 손님은 빼고, 3번째와 4·5번째 중 하나로 정해요
- const tut=G.no===0,ask=!tut&&G.askNos.includes(G.no+1);
- const pi=G.deck.pop(),n=tut?1+Math.floor(Math.random()*2):ask?2:2+Math.floor(Math.random()*2);
+ // 3~6번째 주문은 질문 손님이 될 수 있어서 처음부터 2개로 만들어요 (나중에 개수가 바뀌지 않게)
+ const tut=G.no===0,ask=false,nx=G.no+1;
+ const pi=G.deck.pop(),n=tut?1+Math.floor(Math.random()*2):(nx>=3&&nx<=6)?2:2+Math.floor(Math.random()*2);
  const need={};for(let k=0;k<n;k++){const f=FK[Math.floor(Math.random()*3)];need[f]=(need[f]||0)+1}
  G.q.push({pi,need,got:{},pat:PATIENCE,no:++G.no,quiet:tut,ask,skins:[SKIN[Math.floor(Math.random()*3)],SKIN[Math.floor(Math.random()*3)]]});
 }
@@ -681,7 +681,11 @@ function showPair(first){
  const t=G.q[0],P=PAIRS[t.pi];
  drawPair(t);
  G.line=0;G.lineT=first?1.2:.8;G.shown=t.no;
- if(!t.quiet&&!t.ask&&(SHIFT-G.t)>=72&&G.qn+G.q.filter(x=>x.ask).length<QN&&FK.reduce((s,f)=>s+(t.need[f]||0),0)===2)t.ask=true;
+ // 질문 손님은 맨 앞에 설 때 정해요: 스니핏을 소개한 손님 다음 손님이 첫 질문,
+ // 그 다음다음 손님이 두 번째 질문 (판이 느리면 52초 이후 한 칸 앞당김)
+ if(!t.quiet&&!t.ask&&G.introNo&&t.no>G.introNo&&G.asked<QN&&FK.reduce((s,f)=>s+(t.need[f]||0),0)===2){
+  if(G.asked===0||t.no>=G.lastAskNo+2||(SHIFT-G.t)>=52){t.ask=true;G.asked++;G.lastAskNo=t.no}
+ }
  if(t.quiet&&G.no<=1)hint('첫 손님이에요! 영수증을 보고 같은 맛 버튼을 눌러 보세요');
 }
 function drawPair(t){
@@ -791,16 +795,14 @@ function updTips(){document.getElementById('tp').textContent=won(G.tips)}
 function leave(ok){
  const t=G.q.shift(),P=PAIRS[t.pi];
  if(ok){const n=Object.values(t.need).reduce((a,b)=>a+b,0);const tip=n*1000+(t.gold||0)*500+Math.round(t.pat/PATIENCE*1500/100)*100;G.tips+=tip;G.served++;updTips();hint(`주문 #${t.no} 포장 완료! 매출 +${won(tip)}`);
-  // 스니핏을 처음 소개한 손님은 질문하지 않고, 다음에 들어오는 주문에 질문을 넘겨요
-  if(t.ask&&t.no===G.introNo&&G.qn<QN)G.askNos.push(G.no+1);
-  if(!G.ling&&t.ask&&t.no!==G.introNo&&G.qn<QN&&G.t>4){
+  if(!G.ling&&t.ask&&G.qn<QN&&G.t>4){
    if(G.shown!==t.no){drawPair(t);G.shown=t.no}
    G.qn++;const Q=P.q;
    G.ling={t,P,i:0,tm:1.6,ph:'talk',lines:[...Q.lead,[Q.by,'저기, 알바님! 혹시 어떻게 생각하세요?']]};
    G.paused=true;think('휴, 포장 끝! 잠깐 숨 좀 돌리자.');hint('포장 완료! 잠시 멈춤');
    say(0,P.who[0],'와, 맛있겠다.');renderRail();return}
   t.quiet?say(0,'손님','감사합니다~'):say(0,P.who[0],P.bye[0])}
- else{G.left++;if(t.ask&&G.qn<QN)G.askNos.push(G.no+1);hint(`주문 #${t.no} 손님이 기다리다 떠났어요`);
+ else{G.left++;if(t.ask)G.asked--;hint(`주문 #${t.no} 손님이 기다리다 떠났어요`);
   const fr=document.querySelector('#rl .tk.front');
   if(fr){const r=fr.getBoundingClientRect(),cl=fr.cloneNode(true);cl.classList.add('gone');cl.classList.remove('front');cl.style.left=r.left+'px';cl.style.top=r.top+'px';cl.style.width=r.width+'px';cl.removeAttribute('id');cl.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));document.body.appendChild(cl);setTimeout(()=>cl.remove(),950)}t.quiet?say(0,'손님','다음에 올게요…'):say(0,P.who[0],P.mad[0])}
  renderRail();exitPair();
@@ -816,8 +818,13 @@ function linger(dt){
  if(L.ph==='talk'){
   if(L.i<L.lines.length){const [sd,tx]=L.lines[L.i];say(sd,L.P.who[sd],tx);if(L.i<MUSE.length)think(MUSE[L.i]);L.i++;L.tm=L.i===L.lines.length?2.4:3.4;return}
   L.ph='call';L.tm=1.5;SFX.call();think('헉, 나한테 물어보시는 거야?');
+  // 말풍선 아래와 가판대(영수증 줄) 위 사이 빈 공간 가운데에 띄워요
   const st=document.querySelector('.stall');
-  const bn=document.createElement('div');bn.className='callbar';bn.textContent='손님이 말을 걸어요!';st.appendChild(bn);return}
+  const bn=document.createElement('div');bn.className='callbar';bn.textContent='손님이 말을 걸어요!';
+  if(st){st.appendChild(bn);const ub=st.querySelector('.bub'),sr=st.getBoundingClientRect(),h=bn.offsetHeight;
+   const top0=ub?ub.getBoundingClientRect().bottom-sr.top:sr.height-h-8;
+   bn.style.top=Math.max(top0+3,Math.min(sr.height-h-3,top0+(sr.height-top0-h)/2))+'px'}
+  return}
  if(L.ph==='call'){document.querySelectorAll('.call,.callbar').forEach(e=>e.remove());L.ph='quiz';quiz(L);return}
  if(L.ph==='bye'){G.ling=null;G.paused=false;const tk=document.getElementById('tk');tk.hidden=true;tk.innerHTML='';hint('다시 장사 시작! 다음 주문을 확인해요');renderRail();exitPair();return}
 }
