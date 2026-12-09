@@ -419,6 +419,14 @@ let G=null,raf=0;
 const FB={key:'AIzaSyB2ol7mobvX1Ai3MX9-kRh_hvu1UQ-UGaI',project:'snipit-bungeoppang'};
 const FS_DB=`projects/${FB.project}/databases/(default)`,FS_API='https://firestore.googleapis.com/v1/'+FS_DB+'/documents';
 const NICK_RE=/^[가-힣a-zA-Z0-9_]{2,10}$/;
+// 닉네임 금지어: 숫자·밑줄을 끼워 넣어도 걸러지게, 비교할 때는 빼고 봐요
+const BAD_WORDS=['시발','씨발','씨바','씨빨','시바','시벌','씨벌','십새','병신','븅신','빙신','개새','개색','개섀','새끼','섀끼','존나','졸라','좆','좃','지랄','미친','미틴','엠창','니미','느금','니애미','애미','애비','창녀','걸레','호로','후레','썅','쌍놈','등신','꺼져','닥쳐','섹스','쎅스','야동','보지','자지','한남','한녀','김치녀','틀딱','급식충','일베','메갈','패륜',
+ 'fuck','fuk','shit','bitch','sex','porn','dick','pussy','nigg','cunt','asshole','bastard','slut','whore'];
+function nickProblem(n){
+ const s=n.toLowerCase().replace(/[0-9_]/g,'');
+ if(BAD_WORDS.some(w=>s.includes(w)))return '쓸 수 없는 말이 들어 있어요. 다른 닉네임을 써 주세요.';
+ return '';
+}
 let ME=null; // {name, online}
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
@@ -486,10 +494,11 @@ function nickModal(){
  m.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
  m.querySelector('#nno').onclick=()=>m.remove();
  inp.onkeydown=e=>{if(e.key==='Enter')ok.click()};
- sk.onclick=()=>{const n=inp.value.trim();ME={name:NICK_RE.test(n)?n:'알바생',online:false};m.remove();start()};
+ sk.onclick=()=>{const n=inp.value.trim();ME={name:NICK_RE.test(n)&&!nickProblem(n)?n:'알바생',online:false};m.remove();start()};
  ok.onclick=async()=>{
   const n=inp.value.trim();audio();
   if(!NICK_RE.test(n)){err.textContent='닉네임은 한글·영문·숫자(_) 2~10자로 써 주세요. 띄어쓰기는 안 돼요.';return}
+  const bad=nickProblem(n);if(bad){err.textContent=bad;return}
   ok.disabled=true;ok.textContent='확인 중…';err.textContent='';
   try{
    const d=await RK.get(n);
@@ -548,7 +557,24 @@ async function rankModal(){
 let AC=null,muted=false;
 const SPK_ON='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
 const SPK_OFF='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
-function audio(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){AC=null}}
+// 아이폰 무음 스위치가 켜져 있어도 소리가 나게 '재생' 모드로 바꿔요
+const SILENT_WAV='data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
+let unlockedTag=false;
+function audio(){
+ try{
+  if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback';
+ }catch(e){}
+ try{
+  if(!unlockedTag){const a=new Audio(SILENT_WAV);a.setAttribute('playsinline','');a.volume=0.01;const p=a.play();if(p&&p.catch)p.catch(()=>{});unlockedTag=true}
+ }catch(e){}
+ try{
+  if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();
+  if(AC.state!=='running')AC.resume();
+  const b=AC.createBuffer(1,1,22050),s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start(0);
+ }catch(e){AC=null}
+}
+// 화면을 누를 때마다, 앱 전환 뒤 멈춘 소리를 다시 깨워요
+['pointerdown','touchend','keydown'].forEach(ev=>document.addEventListener(ev,()=>{if(AC&&AC.state!=='running'){try{AC.resume()}catch(e){}}},{capture:true,passive:true}));
 function tone(f,t0,dur,type,vol,f2){if(!AC||muted)return;try{const t=AC.currentTime+t0,o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.12,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur+.03)}catch(e){}}
 let NB=null;
 function noise(dur,vol,hp){if(!AC||muted)return;try{
