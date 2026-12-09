@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>붕어빵 1인칭 알바생 시점</title>
+<title>붕어빵 알바생 v3 (100초, 질문 2번)</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
 /* VOICE: 겨울밤 포장마차의 분주하고 따뜻한 분위기, 짧고 생활감 있는 대사
@@ -36,7 +36,15 @@ button,a{font:inherit;color:inherit}
 .snow{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#cfd8ff 1px,transparent 1.5px);background-size:46px 46px,31px 31px;background-position:0 0,15px 9px;opacity:.55;animation:snow 9s linear infinite}
 @keyframes snow{to{background-position:20px 230px,-10px 230px}}
 .glow{position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(transparent,rgba(255,170,80,.28))}
-.awn{position:absolute;left:-4px;right:-4px;top:0;height:30px;z-index:3;background:repeating-linear-gradient(90deg,#d9382f 0 28px,#f7efe2 28px 56px);border-bottom:3px solid #8d1e19}
+.curtain{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.curtain .cl,.curtain .cr{position:absolute;top:0;bottom:0;width:51%;background:#f39a3b}
+.curtain .cl{left:0;box-shadow:inset -3px 0 0 rgba(122,58,18,.18);transform:translateX(-102%);animation:curl .55s cubic-bezier(.3,1.25,.5,1) forwards}
+.curtain .cr{right:0;box-shadow:inset 3px 0 0 rgba(122,58,18,.18);transform:translateX(102%);animation:curr .55s cubic-bezier(.3,1.25,.5,1) forwards}
+.curtain .csign{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%) scale(.6);background:#fff7e6;border:3px solid var(--ink);border-radius:8px;padding:5px 16px;font-weight:900;font-size:20px;color:var(--ink);opacity:0;animation:csign .3s .5s ease-out forwards;box-shadow:0 3px 0 rgba(0,0,0,.35);white-space:nowrap}
+@keyframes curl{to{transform:translateX(0)}}
+@keyframes curr{to{transform:translateX(0)}}
+@keyframes csign{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.awn{position:absolute;left:-4px;right:-4px;top:0;height:40px;z-index:3;background:repeating-linear-gradient(90deg,#d9382f 0 28px,#f7efe2 28px 56px);border-bottom:3px solid #8d1e19}
 .awn::after{content:'';position:absolute;left:0;right:0;bottom:-11px;height:10px;background:radial-gradient(circle at 14px 0,#d9382f 10px,transparent 11px) 0 0/56px 10px repeat-x,radial-gradient(circle at 42px 0,#f7efe2 10px,transparent 11px) 0 0/56px 10px repeat-x;filter:drop-shadow(0 2px 0 #8d1e19)}
 .awn span{position:absolute;left:50%;top:13px;transform:translateX(-50%);background:#fff7e6;border:2px solid var(--ink);border-radius:6px;padding:2px 12px;font-weight:800;font-size:15px;white-space:nowrap}
 .cust{position:absolute;left:0;right:0;bottom:0;top:30px;display:flex;justify-content:center;gap:22px;align-items:flex-end;transition:transform .45s ease,opacity .45s}
@@ -44,7 +52,7 @@ button,a{font:inherit;color:inherit}
 .cust.in{animation:cin .45s ease}
 @keyframes cin{from{transform:translateX(-70%);opacity:0}}
 .cust canvas{height:100%;width:auto;max-width:44%}
-.bub{position:absolute;top:66px;z-index:4;max-width:84%;background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:8px 13px 9px;font-size:16px;line-height:1.45;font-weight:600;box-shadow:0 2px 0 rgba(0,0,0,.3);animation:bub .25s ease}
+.bub{position:absolute;top:74px;z-index:4;max-width:84%;background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:8px 13px 9px;font-size:16px;line-height:1.45;font-weight:600;box-shadow:0 2px 0 rgba(0,0,0,.3);animation:bub .25s ease}
 .bub.l{left:8px}.bub.r{right:8px}
 .bub small{display:block;font-size:12px;font-weight:800;color:var(--red);margin-bottom:1px}
 .bub::before,.bub::after{content:'';position:absolute;clip-path:polygon(50% 0,100% 100%,0 100%)}
@@ -112,7 +120,7 @@ button,a{font:inherit;color:inherit}
 .how div{display:flex;gap:10px;align-items:flex-start;font-size:14px}
 .how b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
 .note{background:#dce8ff;border:2px solid var(--blue);border-radius:12px;padding:12px 14px;font-size:min(16px,calc((100vw - 70px) * .0445));white-space:nowrap;letter-spacing:-.01em;font-weight:700;line-height:1.5;color:#16357f;box-shadow:0 4px 0 #9db8f5}
-.note b{display:inline-flex;align-items:center;gap:4px;letter-spacing:.04em;background:#ffcc4d;color:var(--ink);border-radius:6px;padding:1px 8px;margin-bottom:6px;font-size:13px}
+.note b{display:inline-flex;align-items:center;gap:4px;letter-spacing:.04em;background:var(--blue);color:#fff;border-radius:6px;padding:1px 8px;margin-bottom:6px;font-size:13px}
 @keyframes nudge{0%,100%{transform:none}50%{transform:translateY(-3px)}}
 .ov{position:absolute;inset:0;z-index:20;background:rgba(15,12,30,.7);display:flex;align-items:center;justify-content:center;padding:16px;animation:fade .2s}
 @keyframes fade{from{opacity:0}}
@@ -148,6 +156,8 @@ button,a{font:inherit;color:inherit}
 .bub.sn{background:#fff;border-color:var(--blue)}
 .bub.sn::before{background:var(--blue)}
 .bub.sn small{color:var(--blue)}
+.bub .sni{font-weight:800;color:var(--blue)}
+.bub.long{max-width:94%;font-size:15px;line-height:1.38;padding:7px 12px 8px}
 .mold .fd{font-style:normal;position:absolute;top:7px;left:7px;width:22px;height:22px;border-radius:50%;border:2px solid #fff;display:none;align-items:center;justify-content:center;font-size:11px;font-weight:900;box-shadow:0 1px 0 #000}
 .low{flex:none;position:relative;display:flex;flex-direction:column;background:#1f1f25}
 .talk{position:absolute;inset:0;z-index:5;background:rgba(18,16,30,.9);display:flex;flex-direction:column;gap:8px;padding:10px;overflow-y:auto;border-radius:4px}
@@ -287,6 +297,7 @@ a.btn{text-decoration:none;box-sizing:border-box}
 .bheard li{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px;padding:3px 0}
 .bheard .ask{margin-top:0;padding:3px 10px;font-size:12px}
 .fine{margin:12px 0 0;font-size:11px;color:#b98a66;text-align:center}
+.fine a{color:#c24a1a;font-weight:800;text-decoration:underline;text-underline-offset:2px}
 .bagw .snip{box-shadow:0 4px 0 rgba(0,0,0,.25)}
 .bagw .btn{border-color:#7a3a12;box-shadow:0 3px 0 #7a3a12}
 </style>
@@ -297,7 +308,7 @@ const app=document.getElementById('app');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const INK='#2a2140';
 const SNIPIT_URL='https://snipit.im/';
-const BURN=500,TUT=20,SHIFT=150,BAKE=7.5,PATIENCE=45,SPAWN=11,QAT=[15,55,95];
+const BURN=500,TUT=20,SHIFT=100,BAKE=7.5,PATIENCE=45,SPAWN=11,QN=2;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const won=n=>(n<0?'-':'')+'₩'+Math.abs(Math.round(n)).toLocaleString('ko-KR');
 const mix=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*Math.max(0,Math.min(1,t))).toString(16).padStart(2,'0')).join('')};
@@ -618,7 +629,7 @@ function title(){
 
 function start(){
  G={t:SHIFT,tips:0,served:0,golden:0,total:0,burnt:0,left:0,fl:'red',molds:Array.from({length:3},()=>({st:'empty',p:0,a:0,f:'red',key:''})),
-  q:[],tray:[],spawn:0,deck:shuffle(PAIRS.map((_,i)=>i)),heard:[],line:0,lineT:0,running:false,no:0,paused:false,qn:0,qok:0,qPlan:0,shown:0,ling:null,waste:0,loss:0};
+  q:[],tray:[],spawn:0,deck:shuffle(PAIRS.map((_,i)=>i)),heard:[],line:0,lineT:0,running:false,no:0,paused:false,qn:0,qok:0,askNos:[3,Math.random()<.5?4:5],shown:0,ling:null,waste:0,loss:0};
  app.innerHTML=`<div class="hud"><span>⏱ <span id="tm">${SHIFT}</span></span><div class="tbar"><i id="tb" style="width:100%"></i></div><span>매출 <b id="tp">₩0</b></span><button class="snd" id="snd" aria-label="${muted?'소리 켜기':'소리 끄기'}" aria-pressed="${muted}">${muted?SPK_OFF:SPK_ON}</button></div>
  <div class="stall"><div class="snow"></div><div class="glow"></div><div class="cust" id="cu"></div><div class="awn"></div><div id="bb"></div></div>
  <div class="rail" id="rl"></div>
@@ -647,8 +658,9 @@ async function countdown(){
 
 function addPair(){
  if(!G.deck.length)G.deck=shuffle(PAIRS.map((_,i)=>i));
- const tut=G.no===0,ask=false;
- const pi=G.deck.pop(),n=tut?1+Math.floor(Math.random()*2):2+Math.floor(Math.random()*2);
+ // 질문 손님: 2번째(첫 대화) 손님은 빼고, 3번째와 4·5번째 중 하나로 정해요
+ const tut=G.no===0,ask=!tut&&G.askNos.includes(G.no+1);
+ const pi=G.deck.pop(),n=tut?1+Math.floor(Math.random()*2):ask?2:2+Math.floor(Math.random()*2);
  const need={};for(let k=0;k<n;k++){const f=FK[Math.floor(Math.random()*3)];need[f]=(need[f]||0)+1}
  G.q.push({pi,need,got:{},pat:PATIENCE,no:++G.no,quiet:tut,ask,skins:[SKIN[Math.floor(Math.random()*3)],SKIN[Math.floor(Math.random()*3)]]});
 }
@@ -669,13 +681,7 @@ function showPair(first){
  const t=G.q[0],P=PAIRS[t.pi];
  drawPair(t);
  G.line=0;G.lineT=first?1.2:.8;G.shown=t.no;
- // 질문 손님은 정해진 시간이 지난 뒤 맨 앞에 온 손님으로 정해요 (붕어빵 2개)
- if(!t.quiet&&!t.ask&&G.qPlan<QAT.length&&(SHIFT-G.t)>=QAT[G.qPlan]){
-  G.qPlan++;t.ask=true;
-  let left=FK.reduce((s,f)=>s+(t.need[f]||0),0);
-  for(const f of FK){while(left>2&&(t.need[f]||0)>0){t.need[f]--;left--}if(!t.need[f])delete t.need[f]}
-  renderRail();
- }
+ if(!t.quiet&&!t.ask&&(SHIFT-G.t)>=72&&G.qn+G.q.filter(x=>x.ask).length<QN&&FK.reduce((s,f)=>s+(t.need[f]||0),0)===2)t.ask=true;
  if(t.quiet&&G.no<=1)hint('첫 손님이에요! 영수증을 보고 같은 맛 버튼을 눌러 보세요');
 }
 function drawPair(t){
@@ -683,16 +689,24 @@ function drawPair(t){
  cu.className='cust in';cu.innerHTML='<canvas class="pix"></canvas><canvas class="pix"></canvas>';
  const cs=cu.querySelectorAll('canvas');drawTorso(cs[0],P.look[0],t.skins[0]);drawTorso(cs[1],P.look[1],t.skins[1]);
 }
-function say(side,who,text,feat){
+function say(side,who,text,feat,intro){
  SFX.talk();
  const bb=document.getElementById('bb');
- bb.innerHTML=`<div class="bub ${side?'r':'l'}${feat?' sn':''}"><small>${esc(who)}</small>${esc(text)}</div>`;
+ bb.innerHTML=`<div class="bub ${side?'r':'l'}${feat?' sn':''}${intro?' long':''}"><small>${esc(who)}</small>${intro?`<b class="sni">${esc(intro)}</b> `:''}${esc(text)}</div>`;
+}
+// 그 판의 첫 파란 말풍선에만 '스니핏이 뭔지' 한 문장을 붙여요 (말투는 원래 대사에 맞춰요)
+function snipitIntro(tx){
+ const polite=/요[.!?…]*$/.test(tx.trim());
+ const intro=polite?'스니핏 몰라요? 광고 레퍼런스 찾아 주는 사이트잖아요.':'스니핏 몰라? 광고 레퍼런스 찾아 주는 사이트잖아.';
+ let rest=tx.replace(/^스니핏에서 /,'거기서 ').replace(/^스니핏에 /,'거기에 ').replace(/^스니핏은 /,'거기는 ');
+ if(!rest.includes('스니핏')&&!/^거기/.test(rest))rest='거기서 '+rest;
+ return [intro,rest];
 }
 
 function tick(dt){
  if(G.paused){if(G.ling&&G.ling.ph!=='quiz')linger(dt);return}
  G.t-=dt;
- if(G.t<=0){G.t=0;return end()}
+ if(G.t<=0){G.t=0;return closeShop()}
  document.getElementById('tm').textContent=Math.ceil(G.t);
  document.getElementById('tb').style.width=(G.t/SHIFT*100)+'%';
  G.molds.forEach((m,i)=>{
@@ -707,7 +721,7 @@ function tick(dt){
    const pt=document.getElementById('pt');if(pt){const pc=Math.max(0,t.pat/PATIENCE);pt.style.width=(pc*100)+'%';pt.className=pc<.25?'dang':pc<.5?'warn':''}
    const P=PAIRS[t.pi];
    G.lineT-=dt;
-   if(!t.quiet&&G.lineT<=0&&G.line<P.lines.length){const [s,tx,f]=P.lines[G.line];say(s,P.who[s],tx,f?P.feat:null);if(f&&!G.heard.includes(P.fk))G.heard.push(P.fk);G.line++;G.lineT=f?8:4.5}
+   if(!t.quiet&&G.lineT<=0&&G.line<P.lines.length){const [s,tx,f]=P.lines[G.line];let first=false;if(f&&!G.introDone){G.introDone=true;G.introNo=t.no;first=true;const [it,rest]=snipitIntro(tx);say(s,P.who[s],rest,P.feat,it)}else say(s,P.who[s],tx,f?P.feat:null);if(f&&!G.heard.includes(P.fk))G.heard.push(P.fk);G.line++;G.lineT=f?(first?10:8):4.5}
    if(t.pat<=0)leave(false);
   }
  }else if(!G.ling&&G.spawn>=2){G.spawn=0;addPair();renderRail();showPair()}
@@ -777,14 +791,16 @@ function updTips(){document.getElementById('tp').textContent=won(G.tips)}
 function leave(ok){
  const t=G.q.shift(),P=PAIRS[t.pi];
  if(ok){const n=Object.values(t.need).reduce((a,b)=>a+b,0);const tip=n*1000+(t.gold||0)*500+Math.round(t.pat/PATIENCE*1500/100)*100;G.tips+=tip;G.served++;updTips();hint(`주문 #${t.no} 포장 완료! 매출 +${won(tip)}`);
-  if(!G.ling&&t.ask&&G.qn<QAT.length&&G.t>8){
+  // 스니핏을 처음 소개한 손님은 질문하지 않고, 다음에 들어오는 주문에 질문을 넘겨요
+  if(t.ask&&t.no===G.introNo&&G.qn<QN)G.askNos.push(G.no+1);
+  if(!G.ling&&t.ask&&t.no!==G.introNo&&G.qn<QN&&G.t>4){
    if(G.shown!==t.no){drawPair(t);G.shown=t.no}
    G.qn++;const Q=P.q;
    G.ling={t,P,i:0,tm:1.6,ph:'talk',lines:[...Q.lead,[Q.by,'저기, 알바님! 혹시 어떻게 생각하세요?']]};
    G.paused=true;think('휴, 포장 끝! 잠깐 숨 좀 돌리자.');hint('포장 완료! 잠시 멈춤');
    say(0,P.who[0],'와, 맛있겠다.');renderRail();return}
   t.quiet?say(0,'손님','감사합니다~'):say(0,P.who[0],P.bye[0])}
- else{G.left++;hint(`주문 #${t.no} 손님이 기다리다 떠났어요`);
+ else{G.left++;if(t.ask&&G.qn<QN)G.askNos.push(G.no+1);hint(`주문 #${t.no} 손님이 기다리다 떠났어요`);
   const fr=document.querySelector('#rl .tk.front');
   if(fr){const r=fr.getBoundingClientRect(),cl=fr.cloneNode(true);cl.classList.add('gone');cl.classList.remove('front');cl.style.left=r.left+'px';cl.style.top=r.top+'px';cl.style.width=r.width+'px';cl.removeAttribute('id');cl.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));document.body.appendChild(cl);setTimeout(()=>cl.remove(),950)}t.quiet?say(0,'손님','다음에 올게요…'):say(0,P.who[0],P.mad[0])}
  renderRail();exitPair();
@@ -923,8 +939,19 @@ function shareResult(btn){
  }
  openShareSheet(btn,text);
 }
+// 근무 끝: 효과음과 함께 천막이 양옆에서 닫혀요
+function closeShop(){
+ G.running=false;cancelAnimationFrame(raf);SFX.end();
+ if(RM){G.noEndSfx=true;return end()}
+ const cv=document.createElement('div');cv.className='curtain';cv.setAttribute('aria-hidden','true');
+ cv.innerHTML='<div class="cl"></div><div class="cr"></div><div class="csign">영업 종료</div>';
+ // 지붕과 가판대 사이(손님이 보이는 곳)만 천막으로 닫아요
+ const st=document.querySelector('.stall'),bb=document.getElementById('bb');if(bb)bb.innerHTML='';
+ (st||app).appendChild(cv);
+ setTimeout(()=>{G.noEndSfx=true;end()},1250);
+}
 function end(){
- SFX.end();
+ if(!G.noEndSfx)SFX.end();
  G.running=false;cancelAnimationFrame(raf);
  const rate=G.total?Math.round(G.golden/G.total*100):0;
  const heard=G.heard;
@@ -941,7 +968,7 @@ function end(){
  <div class="brow"><span>떠난 손님</span><b>${G.left}팀</b></div>
  ${heard.length?`<div class="bheard"><p>손님들한테 엿들은 스니핏 기능</p><ul>${heard.map(k=>`<li><span>${esc(FEAT[k].t)}</span><button class="ask" data-k="${k}">그게 뭔데요?</button></li>`).join('')}</ul></div>`:''}
  <a class="btn blue share inbag" id="sh" href="${SNIPIT_URL}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>스니핏 기능 확인하기</a>
- <p class="fine">겨울 한정 · 따뜻할 때 드세요 · 레퍼런스는 스니핏에서</p></div>
+ <p class="fine">레퍼런스는 스니핏에서 · <a href="${SNIPIT_URL}" target="_blank" rel="noopener">7일 무료 체험 이용하기</a></p></div>
  <button class="btn main" id="re">한 번 더 굽기</button><button class="btn" id="ho">처음으로</button></div>`;
  app.appendChild(o);fishArt(o.querySelector('canvas'));
  G.shot=null;G.shotFile=null;setTimeout(()=>{if(document.body.contains(o)&&!G.shot)G.shot=makeShot().then(f=>(G.shotFile=f)).catch(()=>{G.shot=null;return null})},900);
