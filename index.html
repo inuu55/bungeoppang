@@ -287,7 +287,7 @@ const app=document.getElementById('app');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const INK='#2a2140';
 const SNIPIT_URL='https://snipit.im/';
-const BURN=500,TUT=20,SHIFT=200,BAKE=7.5,PATIENCE=45,SPAWN=11,QAT=[18,70,120];
+const BURN=500,TUT=20,SHIFT=150,BAKE=7.5,PATIENCE=45,SPAWN=11,QAT=[15,55,95];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const won=n=>(n<0?'-':'')+'₩'+Math.abs(Math.round(n)).toLocaleString('ko-KR');
 const mix=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*Math.max(0,Math.min(1,t))).toString(16).padStart(2,'0')).join('')};
@@ -635,9 +635,8 @@ async function countdown(){
 
 function addPair(){
  if(!G.deck.length)G.deck=shuffle(PAIRS.map((_,i)=>i));
- const el=SHIFT-G.t,tut=G.no===0,ask=!tut&&G.qPlan<QAT.length&&el>=QAT[G.qPlan];
- if(ask)G.qPlan++;
- const pi=G.deck.pop(),n=tut?1+Math.floor(Math.random()*2):ask?2:2+Math.floor(Math.random()*2);
+ const tut=G.no===0,ask=false;
+ const pi=G.deck.pop(),n=tut?1+Math.floor(Math.random()*2):2+Math.floor(Math.random()*2);
  const need={};for(let k=0;k<n;k++){const f=FK[Math.floor(Math.random()*3)];need[f]=(need[f]||0)+1}
  G.q.push({pi,need,got:{},pat:PATIENCE,no:++G.no,quiet:tut,ask,skins:[SKIN[Math.floor(Math.random()*3)],SKIN[Math.floor(Math.random()*3)]]});
 }
@@ -658,6 +657,13 @@ function showPair(first){
  const t=G.q[0],P=PAIRS[t.pi];
  drawPair(t);
  G.line=0;G.lineT=first?1.2:.8;G.shown=t.no;
+ // 질문 손님은 정해진 시간이 지난 뒤 맨 앞에 온 손님으로 정해요 (붕어빵 2개)
+ if(!t.quiet&&!t.ask&&G.qPlan<QAT.length&&(SHIFT-G.t)>=QAT[G.qPlan]){
+  G.qPlan++;t.ask=true;
+  let left=FK.reduce((s,f)=>s+(t.need[f]||0),0);
+  for(const f of FK){while(left>2&&(t.need[f]||0)>0){t.need[f]--;left--}if(!t.need[f])delete t.need[f]}
+  renderRail();
+ }
  if(t.quiet&&G.no<=1)hint('첫 손님이에요! 영수증을 보고 같은 맛 버튼을 눌러 보세요');
 }
 function drawPair(t){
