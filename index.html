@@ -308,6 +308,21 @@ const app=document.getElementById('app');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const INK='#2a2140';
 const SNIPIT_URL='https://snipit.im/';
+// Amplitude: 스니핏과 같은 프로젝트라 이벤트 이름에 preak_ 접두어 + app:'preak' 속성으로 구분한다.
+// 키는 배포 때 GitHub 시크릿 AMPLITUDE_API_KEY 로 채운다. 채워지지 않으면(로컬) 아무것도 보내지 않는다.
+const AMP_KEY='__AMPLITUDE_API_KEY__';
+const AMP_ON=!AMP_KEY.startsWith('__');
+const AMP_DEV=(()=>{let d=lsGet('preak_amp_device');if(!d){d=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));lsSet('preak_amp_device',d)}return d})();
+const AMP_SESSION=Date.now();
+function track(type,props){
+ if(!AMP_ON)return;
+ try{
+  const ev={device_id:AMP_DEV,session_id:AMP_SESSION,event_type:type,time:Date.now(),insert_id:AMP_DEV+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),
+   platform:'Web',language:navigator.language,ip:'$remote',
+   event_properties:Object.assign({app:'preak',page_url:location.href,referrer:document.referrer||null},props||{})};
+  fetch('https://api2.amplitude.com/2/httpapi',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({api_key:AMP_KEY,events:[ev]})}).catch(()=>{});
+ }catch(e){}
+}
 const BURN=500,TUT=20,SHIFT=100,BAKE=7.5,PATIENCE=45,SPAWN=11,QN=2;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const won=n=>(n<0?'-':'')+'₩'+Math.abs(Math.round(n)).toLocaleString('ko-KR');
@@ -740,6 +755,7 @@ function quiz(L){
  const tk=document.getElementById('tk'),bs=tk.querySelectorAll('.qc');
  bs.forEach(b=>b.onclick=()=>{
   const j=+b.dataset.j,ok=j===Q.ans;
+  track('preak_quiz_answered',{question_id:L.t.pi+1,quiz_order:G.qn,question:Q.ask,choice:'AB'[j],choice_text:Q.o[j],is_correct:ok,hint_feature:Q.hint[0]});
   if(ok){G.tips+=3000;G.qok++;updTips()}
   say(Q.by,P.who[Q.by],ok?'감사해요! '+Q.thx:Q.no);
   think(ok?'좋았어, 맞혔다! 팁까지 받았네.':'아… 스니핏 힌트를 더 볼걸.',`<div class="qres ${ok?'good':'bad'}"><b>${ok?'팁 +₩3,000':'아쉬워요'}</b>${ok?'고른 카드: '+esc(Q.o[Q.ans]):`스니핏 힌트대로라면 위닝카드 ${'AB'[Q.ans]},<br>${esc(Q.o[Q.ans])}였어요.`}</div><button class="btn main" id="rs">다시 붕어빵 굽기</button>`);
@@ -986,6 +1002,7 @@ function end(){
  o.querySelector('#re').onclick=()=>{audio();start()};o.querySelector('#ho').onclick=title;o.querySelector('#re').focus();
 }
 
+track('preak_page_viewed');
 title();
 }
 </script>

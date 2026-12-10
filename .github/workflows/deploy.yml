@@ -1,0 +1,39 @@
+name: Deploy to Cloudflare
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: cloudflare-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      # 배포할 파일만 모은다 (.git, .github 제외)
+      - name: Prepare site
+        env:
+          AMPLITUDE_API_KEY: ${{ secrets.AMPLITUDE_API_KEY }}
+        run: |
+          mkdir -p dist
+          cp index.html dist/
+          if [ -z "$AMPLITUDE_API_KEY" ]; then
+            echo "::warning::AMPLITUDE_API_KEY 시크릿이 없어 이벤트 전송 없이 배포합니다."
+          else
+            sed -i "s/__AMPLITUDE_API_KEY__/${AMPLITUDE_API_KEY}/" dist/index.html
+            grep -q "__AMPLITUDE_API_KEY__" dist/index.html && { echo "키 치환 실패"; exit 1; } || true
+          fi
+
+      - name: Deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
