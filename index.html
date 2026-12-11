@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>붕어빵 알바생 v3 (100초, 질문 2번)</title>
+<title>붕어빵 알바생</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
 /* VOICE: 겨울밤 포장마차의 분주하고 따뜻한 분위기, 짧고 생활감 있는 대사
@@ -179,26 +179,55 @@ button,a{font:inherit;color:inherit}
 .fsheet{width:100%;max-width:360px;max-height:100%;overflow-y:auto;background:#fff;border:2px solid var(--ink);border-radius:14px;box-shadow:0 5px 0 #000;padding:18px;display:flex;flex-direction:column;gap:10px;animation:rise .25s ease-out}
 .fsheet h3{margin:0;font-size:21px;font-weight:800;color:var(--blue)}
 .fd2{margin:0;font-size:15px;line-height:1.55}
-.mock{border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:#f6f8fd}
-.mbar{display:flex;align-items:center;gap:5px;background:#e3e8f5;padding:6px 9px;border-bottom:1.5px solid #cdd5ea}
-.mbar i{width:8px;height:8px;border-radius:50%;background:#b7c0d8}
-.mbar span{margin-left:auto;font-size:11px;font-weight:700;color:#6b7390}
-.mbody{padding:10px;display:flex;flex-direction:column;gap:8px}
-.ms{display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--blue);border-radius:20px;padding:6px 12px;font-size:13px;font-weight:700;color:#16357f}
-.mchips{display:flex;gap:6px}.mchips span{font-size:11px;font-weight:700;background:#e3edff;color:#16357f;border-radius:10px;padding:2px 8px}
-.mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.mg.sm{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;flex:1}
-.mt{position:relative;display:block;aspect-ratio:4/5;border-radius:6px;border:1.5px solid rgba(42,33,64,.25)}
-.mt em{position:absolute;left:4px;bottom:4px;font-style:normal;font-size:10px;font-weight:800;background:rgba(255,255,255,.9);border-radius:4px;padding:0 4px}
-.mrow{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:8px;padding:7px 9px;font-size:13px}
-.mb{font-size:11px;font-weight:800;background:#dcf5ea;color:#11734f;border-radius:8px;padding:2px 7px}.mb.blue{background:var(--blue);color:#fff}
-.mbars{display:grid;gap:4px}.mbars i{display:block;height:7px;border-radius:4px;background:#9db8f5}
-.mpick{display:flex;align-items:center;gap:8px}.mpick>.mt{width:30%;flex:none}.marr{font-size:20px;font-weight:800;color:var(--blue)}
-.mcap{margin:0;font-size:12px;font-weight:700;color:#16357f;text-align:right}
-.mtl{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;color:#6b7390}.mtl div{flex:1;height:8px;border-radius:4px;background:#e3e8f5;position:relative}.mtl i{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--blue)}
-.mvid{display:flex;gap:8px;align-items:center;background:#fff;border-radius:8px;padding:6px}.mvid .mt{width:44px;flex:none}.mvid p{margin:0;font-size:12px}.mvid mark{background:#ffe08a;font-weight:800}
-.mchat{display:flex;flex-direction:column;gap:6px}.mchat p{margin:0;font-size:12px;border-radius:12px;padding:6px 10px;max-width:85%}.mchat .me{align-self:flex-end;background:var(--blue);color:#fff}.mchat .bot{background:#fff;border:1.5px solid #cdd5ea}
-.mnote{margin:0;font-size:11px;color:#7a7f95}
+.su{width:100%;max-width:392px;max-height:100%;overflow:auto;background:#fff;border-radius:16px;box-shadow:0 18px 48px rgba(17,24,39,.28);padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px;animation:rise .25s ease-out;color:#17181d}
+.suh{display:flex;align-items:center;gap:6px}.suh img{width:18px;height:18px;display:block}.suh b{font-size:12px;letter-spacing:.06em;font-weight:800}
+.sux{margin-left:auto;width:28px;height:28px;border:0;border-radius:50%;background:#f3f4f6;color:#333;font-size:18px;line-height:1;cursor:pointer}
+.sux:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.su h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-.03em;color:#111}
+.sud{margin:0;font-size:13px;line-height:1.5;color:#5c6370}
+.sapp{display:flex;border:1px solid #e7e9ef;border-radius:12px;overflow:hidden;background:#f6f7f9;min-height:0}
+.sside{width:72px;flex:none;background:#fff;border-right:1px solid #eceef3;padding:8px 6px;display:flex;flex-direction:column;gap:3px}
+.mk{width:16px;height:16px;border-radius:50%;border:2px solid #2f6bff;margin:0 0 6px 2px;box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px #2f6bff}
+.sitem{font-size:10px;font-weight:700;color:#6b7280;border-radius:7px;padding:5px 6px;line-height:1.2}
+.sitem.on{background:#f2f3f5;color:#111}
+.smain{flex:1;min-width:0;padding:8px;display:flex;flex-direction:column;gap:6px}
+.stabs{display:flex;gap:8px;font-size:10px;font-weight:700;color:#8b919c;border-bottom:1px solid #e6e8ee}
+.stabs b{color:#2f6bff;font-weight:800;border-bottom:2px solid #2f6bff;margin-bottom:-1px;padding-bottom:4px}
+.stabs span{padding-bottom:4px}
+.scap{margin:0;font-size:10px;font-weight:800;color:#374151}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sgrid.g3{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.scard{background:#fff;border:1px solid #eceef3;border-radius:8px;overflow:hidden}
+.sthumb{display:block;aspect-ratio:4/5;position:relative}
+.sthumb em{position:absolute;left:3px;top:3px;font-style:normal;font-size:8px;font-weight:800;background:rgba(255,255,255,.94);border-radius:4px;padding:1px 4px;color:#111}
+.smeta{display:flex;justify-content:space-between;align-items:center;gap:3px;padding:4px 4px 0;font-size:8px;font-weight:700;color:#6b7280}
+.smeta i{font-style:normal;border:1px solid #e5e7eb;border-radius:999px;padding:1px 5px;background:#fff;color:#374151;white-space:nowrap}
+.swho{padding:1px 5px 5px;line-height:1.15}.swho b{display:block;font-size:9px}.swho small{font-size:8px;color:#9aa0aa}
+.smodes{display:flex;gap:4px}
+.smode{font-size:9px;font-weight:800;color:#6b7280;background:#fff;border:1px solid #e5e7eb;border-radius:999px;padding:3px 7px}
+.smode.on{color:#2f6bff;border-color:#9db7ff;background:#f5f8ff}
+.ssearch{display:flex;align-items:center;gap:4px;background:#fff;border:1px solid #e5e7eb;border-radius:999px;padding:5px 8px;font-size:10px;font-weight:700;color:#111}
+.ssearch svg{flex:none;color:#9aa0aa}
+.schips{display:flex;gap:4px;flex-wrap:wrap}
+.schips span{font-size:9px;font-weight:700;background:#fff;border:1px solid #e6e8ee;border-radius:999px;padding:2px 6px;color:#374151}
+.spick{display:flex;align-items:center;gap:4px}.spick>.scard{width:28%;flex:none}.spick .sgrid{flex:1}
+.sarr{font-size:14px;font-weight:800;color:#2f6bff;flex:none}
+.sline{display:flex;align-items:center;gap:6px;font-size:9px;font-weight:700;color:#6b7280}
+.sline div{flex:1;height:6px;border-radius:99px;background:#e8eaef;position:relative}
+.sline i{position:absolute;left:6%;width:68%;top:0;bottom:0;border-radius:99px;background:#2f6bff}
+.sscript{background:#fff;border:1px solid #eceef3;border-radius:8px;overflow:hidden}
+.sscript p{margin:0;display:grid;grid-template-columns:46px 1fr;gap:6px;padding:5px 7px;font-size:9px;line-height:1.35;color:#6b7280;border-left:2px solid transparent}
+.sscript p.on{background:#f4f7ff;border-left-color:#2f6bff;color:#17181d}
+.sscript mark{background:#ffe08a;font-weight:800;color:#17181d}
+.shead{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#fff;border:1px solid #eceef3;border-radius:8px;padding:6px 8px}
+.shead b{font-size:11px}.shead span{font-size:9px;font-weight:800;color:#2f6bff;background:#eef3ff;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.smemo{margin:0;font-size:9px;font-weight:700;color:#6b7280;background:#fff;border-radius:6px;padding:4px 6px}
+.schat{display:flex;flex-direction:column;gap:5px}
+.schat p{margin:0;font-size:10px;line-height:1.4;border-radius:12px;padding:6px 8px;max-width:92%}
+.schat .me{align-self:flex-end;background:#2f6bff;color:#fff}
+.schat .bot{align-self:flex-start;background:#fff;border:1px solid #e6e8ee}
+.subtn{display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:10px;background:#2f6bff;color:#fff;font-weight:800;font-size:14px;text-decoration:none}
+.subtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 a.btn{text-decoration:none;box-sizing:border-box}
 .share.inbag{margin-top:12px;font-size:16px;min-height:50px;border-color:#7a3a12;box-shadow:0 3px 0 #7a3a12}
 .share{display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;min-height:54px}
@@ -850,30 +879,30 @@ function exitPair(){
  setTimeout(()=>{if(!G||!G.running||G.ling)return;if(G.q.length){showPair()}else{cu.innerHTML='';document.getElementById('bb').innerHTML='';G.spawn=Math.max(G.spawn,SPAWN-2.5)}},RM?0:650);
 }
 function grade(t){return t>=52000?'사장님이 전생에 나라를 구함':t>=34000?'4년 차 베테랑':t>=17000?'3개월 차 알바생':'첫 출근 알바생'}
-const T=(c,label)=>`<span class="mt" style="background:${c}">${label?`<em>${label}</em>`:''}</span>`;
-const SEARCH=q=>`<div class="ms"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>${esc(q)}</div>`;
+const GLASS='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
+const sideNav=on=>`<aside class="sside"><i class="mk" aria-hidden="true"></i>${['탐색','아카이브','보드','AI'].map((t,i)=>`<div class="sitem${i===on?' on':''}">${t}</div>`).join('')}</aside>`;
+const sideBrand=`<aside class="sside"><i class="mk" aria-hidden="true"></i><div class="sitem on">올리브영</div><div class="sitem">아모레</div><div class="sitem">이니스프리</div></aside>`;
+const frame=(side,main)=>`<div class="sapp">${side}<div class="smain">${main}</div></div>`;
+const card=(bg,brand,tag)=>`<article class="scard"><div class="sthumb" style="background:${bg}">${tag?`<em>${esc(tag)}</em>`:''}</div><div class="smeta"><span>Meta 광고</span><i>저장</i></div><div class="swho"><b>${esc(brand)}</b><small>방금 수집</small></div></article>`;
 const FEAT=[
  {t:'경쟁사 광고 자동 모니터링',d:'경쟁 브랜드를 등록해 두면 인스타그램·틱톡·유튜브 등에 올라온 경쟁사 광고와 콘텐츠를 매일 자동으로 모아 줘요. 게재 히스토리와 분석 대시보드로 어떤 광고를 얼마나 돌렸는지도 볼 수 있어요.',
-  m:()=>`<div class="mrow"><b>경쟁 브랜드 A</b><span class="mb">오늘 새 광고 3</span></div><div class="mrow"><b>경쟁 브랜드 B</b><span class="mb">오늘 새 광고 1</span></div><div class="mbars"><i style="width:80%"></i><i style="width:55%"></i><i style="width:35%"></i></div><div class="mg">${T('#f4c0d1','새 광고')}${T('#ffd9a0','새 광고')}${T('#c9e3ff','새 광고')}</div>`},
+  m:()=>frame(sideBrand,`<div class="stabs"><b>요약</b><span>수집된 광고</span><span>위닝</span></div><p class="scap">최근 3일간 새로 게재된 광고</p><div class="sgrid">${card('linear-gradient(160deg,#ff9a3c,#ffe08a 42%,#7dcea0)','올리브영','새 광고')}${card('linear-gradient(180deg,#f8c3cf,#e07a93 60%,#c94b6a)','올리브영','새 광고')}</div>`)},
  {t:'이미지 색·무드로 광고 검색',d:'광고 설명에 그 단어가 없어도 이미지 속 색과 분위기로 광고를 찾아요. "분홍색 화장품 광고"처럼 입력하고, 좋아요 수 같은 조건도 함께 걸 수 있어요.',
-  m:()=>`${SEARCH('분홍색 화장품 광고')}<div class="mchips"><span>좋아요 100+</span><span>최근 30일</span></div><div class="mg">${T('#f7c6d6')}${T('#f2a7c0')}${T('#fbd5e2')}${T('#eeb3c8')}${T('#f9cfdc')}${T('#f4b9cc')}</div>`},
+  m:()=>frame(sideNav(0),`<div class="smodes"><span class="smode on">썸네일·카피</span><span class="smode">장면·대사</span></div><div class="ssearch">${GLASS}분홍색 화장품 광고</div><div class="schips"><span>좋아요 100+</span><span>최근 30일</span></div><div class="sgrid g3">${['#f7c6d6','#f2a7c0','#fbd5e2','#eeb3c8','#f9cfdc','#f4b9cc'].map(c=>`<div class="sthumb" style="background:${c};border-radius:6px"></div>`).join('')}</div>`)},
  {t:'유사 소재 AI 추천 30건',d:'마음에 드는 광고 이미지 하나를 고르면, AI가 구도와 분위기가 비슷한 소재 30건을 바로 추천해요. 시안 회의 전에 레퍼런스를 넓히기 좋아요.',
-  m:()=>`<div class="mpick">${T('#ffd9a0','선택')}<span class="marr">→</span><div class="mg sm">${T('#ffe2b5')}${T('#ffd08a')}${T('#ffe9c9')}${T('#ffcf96')}${T('#ffdcae')}${T('#ffe4bd')}</div></div><p class="mcap">비슷한 소재 30건</p>`},
+  m:()=>frame(sideNav(0),`<div class="spick"><article class="scard"><div class="sthumb" style="background:linear-gradient(160deg,#ffd08a,#ffe9c9)"><em>선택</em></div></article><span class="sarr" aria-hidden="true">→</span><div class="sgrid g3">${['#ffe2b5','#ffd08a','#ffe9c9','#ffcf96','#ffdcae','#ffe4bd'].map(c=>`<div class="sthumb" style="background:${c};border-radius:6px"></div>`).join('')}</div></div><p class="scap" style="text-align:right">비슷한 소재 30건</p>`)},
  {t:'종료된 광고까지 열람',d:'이미 게재가 끝난 광고도 볼 수 있어요. 언제부터 언제까지 집행됐는지 함께 나와서, 오래 돌린 광고가 무엇인지 확인할 수 있어요.',
-  m:()=>`<div class="mg">${T('#c9e3ff','게재 종료')}${T('#d8f0c6','게재 종료')}${T('#ffd9a0','게재 중')}</div><div class="mtl"><span>게재 기간</span><div><i style="left:5%;width:70%"></i></div><span>약 10주</span></div>`},
+  m:()=>frame(sideNav(0),`<div class="sgrid">${card('linear-gradient(180deg,#d7e7ff,#9ec0f5)','브랜드 A','게재 종료')}${card('linear-gradient(180deg,#ffe2b0,#f0b45a)','브랜드 B','게재 중')}</div><div class="sline"><span>게재 기간</span><div><i></i></div><span>약 10주</span></div>`)},
  {t:'영상 속 대사·카피로 검색',d:'"절대 놓치지 마세요" 같은 영상 속 대사나 카피 키워드로 인스타그램·틱톡·유튜브 등 여러 채널의 광고를 한 번에 검색해요.',
-  m:()=>`${SEARCH('"절대 놓치지 마세요"')}<div class="mvid">${T('#2f3b66')}<p><mark>절대 놓치지 마세요</mark> 오늘만 이 가격</p></div><div class="mvid">${T('#3a5bd9')}<p>이번 겨울 <mark>절대 놓치지 마세요</mark></p></div>`},
+  m:()=>frame(sideNav(0),`<div class="smodes"><span class="smode">썸네일·카피</span><span class="smode on">장면·대사</span></div><div class="ssearch">${GLASS}"절대 놓치지 마세요"</div><div class="sscript"><p><span>0:26</span><span>대사 없음</span></p><p class="on"><span>0:33</span><span><mark>절대 놓치지 마세요</mark>. 오늘만 이 가격</span></p><p><span>0:41</span><span>이번 겨울 케어 루틴</span></p></div>`)},
  {t:'보드에 저장하고 팀과 공유',d:'찾은 광고 이미지와 영상을 보드에 저장하고, 링크 하나로 팀과 공유해요. 캡처해서 폴더나 단톡방에 흩어 놓을 필요가 없어요.',
-  m:()=>`<div class="mrow"><b>겨울 캠페인 레퍼런스</b><span class="mb blue">링크 복사</span></div><div class="mg">${T('#f4c0d1')}${T('#ffd9a0')}${T('#c9e3ff')}${T('#d8f0c6')}${T('#e5d4ff')}${T('#ffe08a')}</div>`},
+  m:()=>frame(sideNav(2),`<div class="shead"><b>겨울 캠페인</b><span>링크 복사</span></div><div class="sgrid g3">${['#f4c0d1','#ffd9a0','#c9e3ff','#d8f0c6','#e5d4ff','#ffe08a'].map(c=>`<div class="sthumb" style="background:${c};border-radius:6px"></div>`).join('')}</div><p class="smemo">메모 · 전/후 비교 구도 참고</p>`)},
  {t:'챗봇으로 대화하며 탐색',d:'"따뜻한 겨울 느낌 광고 보고 싶어"처럼 막연하게 말해도, 챗봇과 대화하면서 원하는 레퍼런스로 범위를 좁혀 줘요.',
-  m:()=>`<div class="mchat"><p class="me">따뜻한 겨울 느낌 광고 보고 싶어</p><p class="bot">주황빛 조명이나 김이 나는 장면이 있는 광고를 찾아봤어요.</p></div><div class="mg">${T('#ffcf96')}${T('#ffb870')}${T('#ffe2b5')}</div>`}
+  m:()=>frame(sideNav(3),`<div class="schat"><p class="me">따뜻한 겨울 느낌 광고 보고 싶어</p><p class="bot">주황빛 조명이나 김이 나는 장면을 찾아봤어요.</p></div><div class="sgrid g3">${['#ffcf96','#ffb870','#ffe2b5'].map(c=>`<div class="sthumb" style="background:${c};border-radius:6px"></div>`).join('')}</div>`)}
 ];
 function featModal(k){
  const F=FEAT[k],m=document.createElement('div');m.className='ov fm';
- m.innerHTML=`<div class="fsheet" role="dialog" aria-modal="true" aria-label="${esc(F.t)}"><p class="small">스니핏 기능 소개</p><h3>${esc(F.t)}</h3><p class="fd2">${esc(F.d)}</p>
- <div class="mock"><div class="mbar"><i></i><i></i><i></i><span>예시 화면</span></div><div class="mbody">${F.m()}</div></div>
- <p class="mnote">이해를 돕기 위한 예시 화면이에요. 실제 스니핏 화면과는 다를 수 있어요.</p>
- <button class="btn" id="fx">닫기</button></div>`;
+ m.innerHTML=`<div class="su" role="dialog" aria-modal="true" aria-label="${esc(F.t)}"><div class="suh"><img src="${SNIPIT_SYM}" alt=""><b>SNIPIT</b><button class="sux" id="fx" aria-label="닫기">×</button></div><h3>${esc(F.t)}</h3><p class="sud">${esc(F.d)}</p>${F.m()}<a class="subtn" href="${SNIPIT_URL}" target="_blank" rel="noopener">스니핏에서 보기</a></div>`;
  app.appendChild(m);m.querySelector('#fx').focus();
  m.querySelector('#fx').onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()};
 }
